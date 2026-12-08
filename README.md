@@ -12,7 +12,7 @@ RDM 설치 프로그램 전체가 아니라, **한국어 위성(satellite) DLL**
 
 | 항목 | 내용 |
 |------|------|
-| 대상 버전 | Remote Desktop Manager **win-x64 2026.3.10.0** (패치 **2026.3.10.2**) |
+| 대상 버전 | Remote Desktop Manager **win-x64 2026.3.15.0** (패치 **2026.3.15.1**) |
 | 배포물 | `deploy/ko/Devolutions.Resources.resources.dll` |
 | 번역 원본 | `_extract/ko/*.ko.json` (Log / Msg / UI) |
 | 재빌드 | .NET 8 SDK + `_build_ko.ps1` |
@@ -97,7 +97,7 @@ ko/Devolutions.Resources.resources.dll
 2. 설정에서 UI 언어를 **한국어(ko)** 로 선택하거나, Windows 표시 언어가 한국어인지 확인합니다.
 3. 메뉴·메시지·로그가 한글로 보이면 성공입니다.  
    패치 버전은 **도움말 → 소개**의 저작권 줄, 또는 **제품 버전** 라벨에  
-   `한국어 패치 2026.3.10.2` / `KO 패치 2026.3.10.2` 형태로 표시됩니다.
+   `한국어 패치 2026.3.15.1` / `KO 패치 2026.3.15.1` 형태로 표시됩니다.
 
 ### 롤백
 

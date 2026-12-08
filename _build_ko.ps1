@@ -5,6 +5,10 @@
 #   - (optional) Python venv with dnfile for post-build verify
 
 $ErrorActionPreference = "Stop"
+# Force UTF-8 for console output to prevent garbled characters
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Resolve-DotNet {
@@ -41,6 +45,10 @@ $pyStamp = Join-Path $Root ".venv\Scripts\python.exe"
 if (-not (Test-Path $pyStamp)) { $pyStamp = "python" }
 & $pyStamp (Join-Path $Root "_stamp_patch_version.py")
 if ($LASTEXITCODE -ne 0) { throw "Failed to stamp patch version into UIResources" }
+
+# Validate ko JSON against the target RDM English strings (_extract/en/*.json, gitignored)
+& $pyStamp (Join-Path $Root "_validate_ko.py")
+if ($LASTEXITCODE -ne 0) { throw "Translation validation failed (placeholders/obsolete keys). See output above." }
 
 # Ensure ResWriter
 $rwProj = Join-Path $Root "_tools\ResWriter\ResWriter.csproj"
